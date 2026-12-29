@@ -1,0 +1,30 @@
+import LeanFeynmanKacDerivation
+import Lean.Util.CollectAxioms
+
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  for i in [:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    if Name.isPrefixOf `LeanFeynmanKacDerivation mod then
+      logInfo m!"AUDITED_MODULE {mod}"
+      for decl in env.header.moduleData[i]!.constNames do
+        let some info := env.find? decl | throwError "Missing declaration {decl}"
+        if info.isUnsafe then throwError "Unsafe production declaration {decl}"
+        for ax in ← Lean.collectAxioms decl do
+          unless ax == ``propext || ax == ``Classical.choice || ax == ``Quot.sound do
+            throwError "Unexpected axiom {ax} in {decl}"
+  logInfo "C19_FEYNMAN_KAC_AUDIT_PASS"
+
+#check C19SpeedLimit.transverse_native_step
+#check ProbabilityTheory.hasSum_one_poissonMeasure
+#print axioms C19FeynmanKac.poisson_uniformization_hasSum
+#print axioms C19FeynmanKac.periodic_feynman_kac
+#print axioms C19FeynmanKac.periodic_pathPayoff_bounds
+#print axioms C19FeynmanKac.native_force_eq_free_generator
+#print axioms C19FeynmanKac.rest_removed_frequency_error
+
+#print axioms C19FeynmanKac.native_step_generator_bridge
+#print axioms C19FeynmanKac.periodic_feynman_kac_path
+#print axioms C19FeynmanKac.nonzero_killing_control
