@@ -34,3 +34,15 @@ reported `C19_FEYNMAN_KAC_AUDIT_PASS`, and found only Lean's permitted
 `sorry`, `admit`, `axiom`, or `unsafe` declaration. A pre-existing Mathlib
 module import warning in `Evaluation.lean` remains; it did not affect proof
 compilation or the axiom audit.
+# Final signed-data decay margin
+
+The existing `killedKernel_abs_payoff_le`, `killedKernel_total_range`, and
+`killedKernel_payoff_range` at research commit d7793e6 imply quantitative
+exponential decay for signed data whenever the action-derived killing
+potential has a positive lower bound. This is a distinct consequence from
+simple nonexpansiveness and supplies a margin above the source-line gate.
+Keep the same finite C19 generator, static nonnegative potential, and
+uniformization rate; add no fitted decay constant. The repeated discovery
+attempt was blocked by the unrelated missing LeanHiggsSelfCouplingDerivation
+checkout, so it remains a provider-coverage gap; these exact local
+declarations were inspected and must be compiled in the consumer.

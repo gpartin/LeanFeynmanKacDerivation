@@ -31,3 +31,7 @@
   generator yields a symmetric kernel. The ℓ¹ and sitewise maximum bounds
   require nonnegative static killing and nonnegative elapsed imaginary time.
   They are not a physical localization or long-time continuum theorem.
+- **Signed-data decay.** The stronger ℓ¹ and sitewise bounds require a
+  nonnegative spatial killing floor and the same finite-grid rate dominance
+  hypotheses. Their exponential factor is derived from that declared
+  potential; it is not evidence that live χ dynamically selects the floor.

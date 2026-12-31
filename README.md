@@ -23,6 +23,7 @@ is averaged over the exact Poisson law for the number of trials.
 | Exact survival and potential-range bounds | `C19FeynmanKac.constant_potential_exact_survival`, `periodic_survival_sandwich` |
 | Kernel reciprocity and time composition | `C19FeynmanKac.killedKernel_symmetric`, `killedKernel_composition` |
 | Total mass and data stability | `C19FeynmanKac.killedKernel_total_range`, `killedKernel_l1_nonexpansive`, `killedKernel_linf_nonexpansive` |
+| Exponential decay of signed data under a positive killing floor | `C19FeynmanKac.killedKernel_signed_l1_decay`, `killedKernel_signed_linf_decay` |
 
 The exact formula concerns the Schrödinger generator in imaginary time and
 a finite periodic lattice. The proof uses the centered update through its
