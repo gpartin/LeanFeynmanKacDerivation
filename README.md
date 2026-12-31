@@ -19,6 +19,10 @@ is averaged over the exact Poisson law for the number of trials.
 | Path expansion of the periodic imaginary-time evolution | `C19FeynmanKac.periodic_feynman_kac_path` |
 | Unit-payoff preservation with zero potential | `C19FeynmanKac.periodic_free_preserves_one` |
 | Nonzero killing control | `C19FeynmanKac.nonzero_killing_control` |
+| Potential and payoff comparison | `C19FeynmanKac.periodic_payoff_antitone_potential`, `periodic_payoff_mono_terminal` |
+| Exact survival and potential-range bounds | `C19FeynmanKac.constant_potential_exact_survival`, `periodic_survival_sandwich` |
+| Kernel reciprocity and time composition | `C19FeynmanKac.killedKernel_symmetric`, `killedKernel_composition` |
+| Total mass and data stability | `C19FeynmanKac.killedKernel_total_range`, `killedKernel_l1_nonexpansive`, `killedKernel_linf_nonexpansive` |
 
 The exact formula concerns the Schrödinger generator in imaginary time and
 a finite periodic lattice. The proof uses the centered update through its
@@ -27,7 +31,11 @@ externally declared static scalar potential. The derivation makes no claim
 about an interacting electron's trajectory or an evolving potential. No
 simulations are used.
 
-Run `python -X utf8 verify.py` with Lean 4.36.0 to build and audit every owned
-declaration. See [STAGES.md](STAGES.md) and [RED_TEAM.md](RED_TEAM.md).
+The expanded owner source exceeds 1,000 nonblank, non-comment Lean lines. Its
+new results are finite-lattice imaginary-time properties of the same static
+generator. They do not prove a live χ potential, physical stochasticity, or
+continuum convergence. Verify with Lean 4.37.0 and the exact package overrides
+validated by the shared C19Workspace research preflight; run the owner audit
+separately. See [STAGES.md](STAGES.md) and [RED_TEAM.md](RED_TEAM.md).
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
