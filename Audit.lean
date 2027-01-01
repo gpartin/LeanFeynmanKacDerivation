@@ -28,6 +28,13 @@ run_cmd do
 #print axioms C19FeynmanKac.native_step_generator_bridge
 #print axioms C19FeynmanKac.periodic_feynman_kac_path
 #print axioms C19FeynmanKac.nonzero_killing_control
+#print axioms C19FeynmanKac.periodic_payoff_antitone_potential
+#print axioms C19FeynmanKac.periodic_survival_sandwich
+#print axioms C19FeynmanKac.killedKernel_symmetric
+#print axioms C19FeynmanKac.killedKernel_l1_contracts
+#print axioms C19FeynmanKac.killedKernel_total_range
+#print axioms C19FeynmanKac.killedKernel_signed_l1_decay
+#print axioms C19FeynmanKac.killedKernel_signed_linf_decay
 
 #check Matrix.hasSum_uniformized_pow
 #check ProbabilityTheory.integral_poissonMeasure

@@ -13,6 +13,10 @@
 4. Audit normalization, positivity, degenerate periods, the origin and scope of
    the potential, and the distinction between the leading Schrödinger generator
    and the exact centered-time dynamics. No simulations.
+5. Prove path, terminal-payoff, and potential comparison; exact constant-rate
+   survival; two-sided potential-range estimates; and semigroup composition.
+6. Prove kernel positivity, reciprocity under reversed C19 bonds, row-mass
+   control, total-mass and data-norm stability. Audit every new declaration.
 
 The source action is C19Core c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7.
 Framework and lock SHA-256 values are

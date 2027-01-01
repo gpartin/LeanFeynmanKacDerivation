@@ -19,6 +19,11 @@ is averaged over the exact Poisson law for the number of trials.
 | Path expansion of the periodic imaginary-time evolution | `C19FeynmanKac.periodic_feynman_kac_path` |
 | Unit-payoff preservation with zero potential | `C19FeynmanKac.periodic_free_preserves_one` |
 | Nonzero killing control | `C19FeynmanKac.nonzero_killing_control` |
+| Potential and payoff comparison | `C19FeynmanKac.periodic_payoff_antitone_potential`, `periodic_payoff_mono_terminal` |
+| Exact survival and potential-range bounds | `C19FeynmanKac.constant_potential_exact_survival`, `periodic_survival_sandwich` |
+| Kernel reciprocity and time composition | `C19FeynmanKac.killedKernel_symmetric`, `killedKernel_composition` |
+| Total mass and data stability | `C19FeynmanKac.killedKernel_total_range`, `killedKernel_l1_nonexpansive`, `killedKernel_linf_nonexpansive` |
+| Exponential decay of signed data under a positive killing floor | `C19FeynmanKac.killedKernel_signed_l1_decay`, `killedKernel_signed_linf_decay` |
 
 The exact formula concerns the Schrödinger generator in imaginary time and
 a finite periodic lattice. The proof uses the centered update through its
@@ -27,8 +32,15 @@ externally declared static scalar potential. The derivation makes no claim
 about an interacting electron's trajectory or an evolving potential. No
 simulations are used.
 
+The expanded owner source exceeds 1,000 nonblank, non-comment Lean lines. Its
+new results are finite-lattice imaginary-time properties of the same static
+generator. They do not prove a live χ potential, physical stochasticity, or
+continuum convergence. Verify the reconciled dependency lock with Lean 4.37.0
+using the owner audit and hosted CI. See [STAGES.md](STAGES.md) and
+[RED_TEAM.md](RED_TEAM.md).
+
 Run `python -X utf8 verify.py` with Lean 4.37.0 to build and audit every owned
-declaration. See [STAGES.md](STAGES.md) and [RED_TEAM.md](RED_TEAM.md).
+declaration.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
 
@@ -56,5 +68,5 @@ rate three, giving one-third missing mass per trial. At imaginary time one
 its independent Poisson expectation is exp(-1). This is the finite-lattice
 leading free transverse generator with optional declared static potential;
 it does not establish continuum Feynman--Kac, a real-time stochastic physical
-trajectory, or a live interacting potential. The original action and proof
-modules are unchanged.
+trajectory, or a live interacting potential. Both bridges use the original
+action-derived generator.
