@@ -103,9 +103,11 @@ theorem native_tauPoisson_integrable (L : ℕ) [NeZero L] (V f : Site L → ℝ)
     intro y
     rw [← transition_eq_tauUniformized L V hrate.ne', transition_row_sum]
     linarith [div_nonneg (hV0 y) hrate.le]
-  rw [ProbabilityTheory.integrable_poissonMeasure_iff]
-  have hh := (ProbabilityTheory.hasSum_one_poissonMeasure
-    (⟨rate * t, mul_nonneg hrate.le ht⟩ : NNReal)).summable.mul_right c
+  let s : NNReal := ⟨rate * t, mul_nonneg hrate.le ht⟩
+  change Integrable (fun n => pathPayoff ((generator L V).uniformized rate) f n x)
+    (ProbabilityTheory.poissonMeasure s)
+  apply ProbabilityTheory.integrable_poissonMeasure_iff.mpr
+  have hh := (ProbabilityTheory.hasSum_one_poissonMeasure s).summable.mul_right c
   refine Summable.of_nonneg_of_le (fun n => ?_) (fun n => ?_) hh
   · positivity
   · apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -121,6 +123,9 @@ theorem native_tauPoisson_expectation (L : ℕ) [NeZero L] (V f : Site L → ℝ
     ((NormedSpace.exp (t • generator L V) *ᵥ f) x) =
       ∫ n, pathPayoff ((generator L V).uniformized rate) f n x
         ∂ProbabilityTheory.poissonMeasure ⟨rate * t, mul_nonneg hrate.le ht⟩ := by
+  let s : NNReal := ⟨rate * t, mul_nonneg hrate.le ht⟩
+  change _ = ∫ n, pathPayoff ((generator L V).uniformized rate) f n x
+    ∂ProbabilityTheory.poissonMeasure s
   rw [ProbabilityTheory.integral_poissonMeasure]
   exact (native_tauUniformized_path L V f hrate.ne' t x).tsum_eq.symm
 
