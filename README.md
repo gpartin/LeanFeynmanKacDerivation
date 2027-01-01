@@ -44,6 +44,29 @@ declaration.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
 
+## LeanPool acceptance
+
+[LeanPool PR #1820](https://github.com/LeanPool/lean-pool/pull/1820) merged on
+January 1, 2027 (UTC), at the immutable
+[accepted revision](https://github.com/LeanPool/lean-pool/tree/1ee8d8b0cce91527cbdc3431e70fb495ca33b397/LeanPool/C19FeynmanKac).
+The accepted [project card](https://github.com/LeanPool/lean-pool/blob/1ee8d8b0cce91527cbdc3431e70fb495ca33b397/LeanPool/projects/c19-feynman-kac.yaml)
+records the finite-periodic imaginary-time Poisson path formula, the
+period-five nonzero-killing witness, and the signed-data exponential decay
+bound for declared static nonnegative killing. The source snapshot is
+[`5bd567e6`](https://github.com/gpartin/LeanFeynmanKacDerivation/tree/5bd567e6c142bdd0eca911b4f7ce247c3cb2244d),
+whose [complete owner proof audit](https://github.com/gpartin/LeanFeynmanKacDerivation/actions/runs/53127541334)
+passed under pinned Lean 4.37.0.
+
+The accepted port adapts module headers/imports and lint-sensitive syntax,
+including removal of unused nonzero-period typeclass arguments from three
+helper theorems. The owner statements and existing API are retained. The
+final maintainer correction to the submission is project-card metadata only.
+**The separate Tau Ceti/Mathlib independent-library bridge below is present
+and verified in the owner repository but was not included in this accepted
+LeanPool port.** Acceptance certifies the stated formal mathematics, not
+continuum Feynman–Kac, measured physical randomness, a live interacting
+potential, or experimental validation.
+
 ## Independent library endpoint
 
 The native finite-periodic generator and transition now connect directly to
