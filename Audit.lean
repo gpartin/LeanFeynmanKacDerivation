@@ -35,3 +35,13 @@ run_cmd do
 #print axioms C19FeynmanKac.killedKernel_total_range
 #print axioms C19FeynmanKac.killedKernel_signed_l1_decay
 #print axioms C19FeynmanKac.killedKernel_signed_linf_decay
+
+#check Matrix.hasSum_uniformized_pow
+#check ProbabilityTheory.integral_poissonMeasure
+#print axioms C19FeynmanKac.transition_eq_tauUniformized
+#print axioms C19FeynmanKac.native_force_eq_tauUniformized
+#print axioms C19FeynmanKac.native_tauUniformized_matrix
+#print axioms C19FeynmanKac.native_tauUniformized_path
+#print axioms C19FeynmanKac.native_tauPoisson_integrable
+#print axioms C19FeynmanKac.native_tauPoisson_expectation
+#print axioms C19FeynmanKac.tauPoisson_nonzero_killing_expectation

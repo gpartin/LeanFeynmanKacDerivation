@@ -7,3 +7,4 @@ import LeanFeynmanKacDerivation.Kernel
 import LeanFeynmanKacDerivation.Reversibility
 import LeanFeynmanKacDerivation.TotalMass
 import LeanFeynmanKacDerivation.WeightedBounds
+import LeanFeynmanKacDerivation.TauCetiBridge

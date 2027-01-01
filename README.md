@@ -35,8 +35,38 @@ simulations are used.
 The expanded owner source exceeds 1,000 nonblank, non-comment Lean lines. Its
 new results are finite-lattice imaginary-time properties of the same static
 generator. They do not prove a live χ potential, physical stochasticity, or
-continuum convergence. Verify with Lean 4.37.0 and the exact package overrides
-validated by the shared C19Workspace research preflight; run the owner audit
-separately. See [STAGES.md](STAGES.md) and [RED_TEAM.md](RED_TEAM.md).
+continuum convergence. Verify the reconciled dependency lock with Lean 4.37.0
+using the owner audit and hosted CI. See [STAGES.md](STAGES.md) and
+[RED_TEAM.md](RED_TEAM.md).
+
+Run `python -X utf8 verify.py` with Lean 4.37.0 to build and audit every owned
+declaration.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+## Independent library endpoint
+
+The native finite-periodic generator and transition now connect directly to
+Tau Ceti's independent `Matrix.uniformized` and `Matrix.hasSum_uniformized_pow`
+at pin `8da081f38942c3b2b4930ac863f772106d6ef9d8`. The actual finite native
+imaginary-time terminal payoff is the expectation under the independently
+implemented Mathlib `ProbabilityTheory.poissonMeasure`; integrability holds
+for an admissible trial rate and nonnegative static killing, including signed
+bounded terminal data. No equality to a target equation is assumed.
+
+| Result | Lean declaration |
+| --- | --- |
+| Exact native transition in the independently defined matrix | `C19FeynmanKac.transition_eq_tauUniformized` |
+| Actual native transverse force expressed through that matrix | `C19FeynmanKac.native_force_eq_tauUniformized` |
+| Imported matrix law gives the native periodic path sum | `C19FeynmanKac.native_tauUniformized_path` |
+| Integrability for the finite killed path payoff | `C19FeynmanKac.native_tauPoisson_integrable` |
+| Native terminal payoff is an actual Mathlib Poisson expectation | `C19FeynmanKac.native_tauPoisson_expectation` |
+| Positive trial loss and exact survival for a nonzero unit potential | `C19FeynmanKac.tauPoisson_nonzero_killing_expectation` |
+
+The nonzero unit-potential witness is on a period-five lattice with trial
+rate three, giving one-third missing mass per trial. At imaginary time one
+its independent Poisson expectation is exp(-1). This is the finite-lattice
+leading free transverse generator with optional declared static potential;
+it does not establish continuum Feynman--Kac, a real-time stochastic physical
+trajectory, or a live interacting potential. Both bridges use the original
+action-derived generator.
