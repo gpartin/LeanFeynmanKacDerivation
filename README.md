@@ -93,3 +93,7 @@ leading free transverse generator with optional declared static potential;
 it does not establish continuum Feynman--Kac, a real-time stochastic physical
 trajectory, or a live interacting potential. Both bridges use the original
 action-derived generator.
+
+## Published research preprint
+
+[Finite-Lattice Feynman-Kac Paths and Killed-Kernel Bounds from a Reciprocal Cubic Action: A path expansion and quantitative comparison in Lean 4](https://doi.org/10.5281/zenodo.25881904) (version 1.0, January 1, 2027). The [stable concept DOI](https://doi.org/10.5281/zenodo.25881903) and [exact paper archive](paper/README.md) preserve the published files, proof source and current acceptance scope.

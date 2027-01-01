@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal,pdftitle={Finite-Lattice Feynman--Kac Paths and Killed-Kernel Bounds from a Reciprocal Cubic Action},pdfauthor={Greg D. Partin}}
+\setlength{\emergencystretch}{4em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{\textbf{Finite-Lattice Feynman--Kac Paths and Killed-Kernel Bounds from a Reciprocal Cubic Action}\\[4pt]\large A path expansion and quantitative comparison in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- LeanPool submitted; review pending}}\end{center}
+\begin{abstract}
+The native free transverse first variation on a finite reciprocal cubic lattice determines a rest-removed leading Schr\"odinger generator with six face and twelve edge directions. We establish its imaginary-time Feynman--Kac path expansion by Poisson uniformization, allowing a declared nonnegative static killing potential. The same finite operator has potential and terminal-payoff comparison, a symmetric semigroup kernel, exact constant-potential survival, potential-range survival bounds, and signed-data $\ell^1$ and $\ell^\infty$ decay under a nonnegative killing floor. An owner-only comparison identifies the actual transition with Tau Ceti's independent matrix uniformization and evaluates its path payoff under Mathlib's Poisson measure. A nonzero period-five example has one-third missing mass per trial and survival $e^{-1}$ at time one. These are finite-lattice results in imaginary time for the leading linear generator, not a real-time stochastic trajectory, a dynamically derived potential or a continuum convergence theorem. The exact public Lean 4.37.0 owner proof and declaration audit passed; LeanPool review remains pending at preparation.
+\end{abstract}
+\section{Native origin and approximation boundary}
+The common action uses two complex three-component fields on a reciprocal cubic lattice. Six face neighbors have weight $2$ and twelve edge neighbors have weight $1$. The homogeneous reference has $\chi_0=19$ and the centered update is $q_{n+1}=2q_n-q_{n-1}+h^2\,\mathrm{acceleration}(q_n)$. We use the free transverse first variation of that unchanged action, not a stochastic equation of motion.
+
+Let $S_L=(\Z/L\Z)^3$ for a positive integer $L$. For each stencil displacement $d$, define $r_d=w_d/19$ so that $\sum_d r_d=24/19$. The leading spatial generator is
+\[
+(A_0 f)(x)=\sum_d r_d(f(x+d)-f(x)).
+\]
+For every real finite-site function $f$, the source proves the actual native transverse-force identity
+\[
+\operatorname{Re}\mathcal{F}_{\mathrm{native}}(f)(x)
+=-361 f(x)+38(A_0f)(x).
+\]
+The factor $38=2\chi_0$ and removed squared rest gap $361$ come from the native reference. For spatial spectral value $\ell\geq0$, the checked bound
+\[
+\left|\sqrt{361+\ell}-19-\frac{\ell}{38}\right|
+\leq \frac{\ell^2}{8\,19^3}
+\]
+separates the leading rest-subtracted dispersion from the massive frequency. Its imaginary-time exponential is not asserted to be the exact finite-tick real-time nonlinear evolution.
+\section{Finite path law with static killing}
+Let $V:S_L\to\R$ be a specified scalar potential and set $A_V=A_0-\operatorname{diag}V$. For the probability interpretation assume $V(x)\geq0$, $t\geq0$, and a uniform trial rate $r>0$ with $r\geq24/19+V(x)$ everywhere. Define
+\[
+P=I+A_V/r,\qquad K_t=\exp(tA_V).
+\]
+Each directed jump is included even when small periodic grids send multiple directions to the same destination. Consequently $P$ is nonnegative and its row sum is exactly $1-V(x)/r$. The deficit is killing probability; at zero potential every row sums to one.
+
+For terminal data $f$, define $F_0(x)=f(x)$ and $F_{n+1}(x)=\sum_yP(x,y)F_n(y)$. Induction identifies $F_n=P^n f$ with the weighted path payoff. With $A_V=r(P-I)$, matrix uniformization and commutativity with the identity give
+\begin{equation}
+(K_tf)(x)=\sum_{n=0}^{\infty}e^{-rt}\frac{(rt)^n}{n!}F_n(x).
+\end{equation}
+The owner theorem establishes the convergent series as a Lean \texttt{HasSum}, even algebraically for nonzero $r$ before imposing the probability restrictions. With the admissible rate and nonnegative time above, the coefficients describe a Poisson trial count, and $P$ describes one trial with optional killing. At zero potential the unit payoff remains exactly one.
+
+The construction is a finite-state version of the classical Feynman--Kac connection between evolution and weighted paths \cite{Kac}. The contribution here is the certified connection to this particular native force, normalization and finite lattice, not a new general Feynman--Kac principle.
+\section{Comparison, survival and stability}
+Finite weighted path induction gives monotonicity in terminal payoff and antitonicity in the nonnegative static potential, with admissible rates. If $v_-\leq V(x)\leq v_+$ and the trial rate also dominates $24/19+v_+$, the unit-payoff survival obeys
+\begin{equation}
+e^{-tv_+}\leq (K_t\mathbf1)(x)\leq e^{-tv_-}.
+\end{equation}
+A constant potential $V=c$ gives exact survival $e^{-tc}$. Reversed native directions have equal rates, implying symmetry of the generator and of its exponential: $K_t(x,y)=K_t(y,x)$. The semigroup identity is checked at kernel-entry level:
+\[
+K_{t+u}(x,y)=\sum_z K_t(x,z)K_u(z,y).
+\]
+Together with positivity, symmetry provides both row and column bounds. For arbitrary signed real terminal data $f$ and $v_-\geq0$, the owner proves
+\begin{align*}
+\sum_x |(K_t f)(x)| &\leq e^{-tv_-}\sum_x|f(x)|,\\
+|(K_t f)(x)| &\leq c\,e^{-tv_-}
+\quad\text{if } c\geq0,\ |f(y)|\leq c\ \forall y.
+\end{align*}
+These are exponential decay estimates for a strictly positive floor and nonexpansive bounds when the floor is zero. The floor belongs to the declared static generator, not to live regulator dynamics. Signed data need not be probability distributions.
+
+\paragraph{Nontrivial control.} On the period-five lattice with $V\equiv1$ and $r=3$, the transition entries are nonnegative and every row sums to $2/3$. One-third of trial weight is genuinely removed. With unit payoff and $t=1$, the path law gives $e^{-1}$. The period-one control separately checks the cancellation of periodic self-jumps.
+\section{Independent matrix and Poisson comparison}
+The exact owner source additionally proves $P=\texttt{Matrix.uniformized}(A_V,r)$ for nonzero $r$, expresses the actual native force through that independently defined matrix, and applies Tau Ceti's \texttt{Matrix.hasSum\_uniformized\_pow} \cite{TauCeti}. Under substochastic hypotheses the absolute path payoff is bounded by the largest absolute terminal value. This justifies integrability under Mathlib's \texttt{ProbabilityTheory.poissonMeasure}; the native semigroup at a site equals its actual Poisson expectation. The period-five independent expectation is $e^{-1}$.
+
+This additional owner comparison is not part of LeanPool PR 1820. The submitted port covers the native force/path law and quantitative finite kernel results, including the nonzero killing control and signed $\ell^1$ bound.
+\section{Reproducibility and conclusions}
+The exact owner revision is \href{https://github.com/gpartin/LeanFeynmanKacDerivation/tree/5bd567e6c142bdd0eca911b4f7ce247c3cb2244d}{\texttt{5bd567e6}}. The verified driver is \texttt{python -X utf8 verify.py} using Lean 4.37.0 and pinned dependencies recorded in the lockfile. The \href{https://github.com/gpartin/LeanFeynmanKacDerivation/actions/runs/53127541334}{exact hosted main audit} passed. It verifies all owned production modules and compiled production declarations, allowing only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Selected declarations in namespace \texttt{C19FeynmanKac}:
+\begin{center}\small
+\begin{tabular}{@{}p{.27\linewidth}p{.69\linewidth}@{}}
+\toprule
+Result & Declaration\\\midrule
+Action bridge & \texttt{native\_force\_eq\_free\_generator}\\
+Path law & \texttt{periodic\_feynman\_kac\_path}\\
+Survival & \texttt{periodic\_survival\_sandwich}\\
+Reciprocity & \texttt{killedKernel\_symmetric}\\
+Signed decay & \texttt{killedKernel\_signed\_l1\_decay}\\
+Independent endpoint & \texttt{native\_tauPoisson\_expectation}\\
+Nonzero check & \texttt{tauPoisson\_nonzero\_killing\_expectation}\\
+\bottomrule
+\end{tabular}
+\end{center}
+LeanPool \href{https://github.com/LeanPool/lean-pool/pull/1820}{PR \#1820} (submitted head \texttt{e15dd3e3}) was open at preparation. This is not journal peer review. No simulation, physical stochasticity, calibration, live interacting potential, continuum convergence or nonlinear particle trajectory is established. The useful result is a reproducible finite-semigroup representation of the native leading generator with explicit comparison and stability bounds.
+
+\paragraph{AI transparency.} The author directed the mathematical investigation and selected its scope. OpenAI ChatGPT and Codex assisted with proof development, implementation, verification workflow and drafting. Mathematical software verification is distinct from experimental validation.
+\begin{thebibliography}{9}
+\bibitem{Kac} M. Kac, On distributions of certain Wiener functionals, \emph{Transactions of the American Mathematical Society} 65 (1949), 1--13.
+\bibitem{TauCeti} Tau Ceti contributors, Matrix exponential uniformization, \href{https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8}{Lean revision 8da081f}, Apache-2.0.
+\bibitem{Core} G. D. Partin, C19Core, \href{https://github.com/gpartin/C19Core/tree/0604380407f4bf6806e378802ae226bcc0826383}{pinned action infrastructure 0604380}.
+\bibitem{Owner} G. D. Partin, LeanFeynmanKacDerivation, exact public revision and proof audit linked above (2027).
+\end{thebibliography}
+\end{document}

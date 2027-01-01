@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it."
+title: "Finite-Lattice Feynman-Kac Paths and Killed-Kernel Bounds from a Reciprocal Cubic Action"
+authors:
+  - family-names: Partin
+    given-names: Greg D.
+    orcid: "https://orcid.org/0009-0004-0327-6528"
+repository-code: "https://github.com/gpartin/LeanFeynmanKacDerivation"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Finite-Lattice Feynman-Kac Paths and Killed-Kernel Bounds from a Reciprocal Cubic Action: A path expansion and quantitative comparison in Lean 4"
+  authors:
+    - family-names: Partin
+      given-names: Greg D.
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2027
+  doi: "10.5281/zenodo.25881904"
